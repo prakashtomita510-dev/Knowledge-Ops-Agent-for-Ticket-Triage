@@ -1,3 +1,17 @@
+---
+doc_id: "review-003"
+title: "外部数据集评测总报告 — knowledge-ops-agent"
+category: "review"
+role: "[Delta]"
+status: "published"
+date: "2026-08-13"
+author: "maxdamema"
+tags: ["benchmark", "safety", "injection", "oos", "guardrails"]
+related:
+  - "02-review/external-benchmark-report-2026-08-12.md"
+  - "01-planning/ROADMAP-2026-09-08.md"
+---
+
 # 外部数据集评测总报告 — knowledge-ops-agent
 
 > **版本**：v1.0（合并 2026-08-12 外部评测 + 2026-08-13 本地端点工具型评测）

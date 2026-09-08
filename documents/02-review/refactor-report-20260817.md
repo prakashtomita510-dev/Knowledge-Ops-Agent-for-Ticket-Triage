@@ -1,3 +1,17 @@
+---
+doc_id: "review-005"
+title: "从缝合的演示系统到真正的 Agent——评测一体化与去规则化重构报告"
+category: "review"
+role: "[Delta]"
+status: "published"
+date: "2026-08-17"
+author: "maxdamema"
+tags: ["refactor", "architecture", "replay", "guardrails", "route-fn", "evaluation"]
+related:
+  - "01-planning/ROADMAP-2026-09-08.md"
+  - "01-planning/EXECUTION-HANDBOOK.md"
+---
+
 # 从"缝合的演示系统"到"真正的 Agent"——评测一体化与去规则化重构报告
 
 > 日期:2026-08-17
@@ -69,7 +83,7 @@
 
 将 `eval_set.csv` + 回归集合并为 **golden set**(route/tool/clarify/refuse/grounding 标签),在 CI 中分两档跑:
 
-```
+```bash
 make eval-smoke    # 12 条回归,< 60s,要求 100%,每次 PR 必跑
 make eval-full     # 全量 golden set,nightly,记录趋势曲线
 ```
@@ -83,7 +97,7 @@ make eval-full     # 全量 golden set,nightly,记录趋势曲线
 
 **目标**:让"LLM 决策"变成可持久化、可 diff、可复现的资产。
 
-```
+```text
 data/replay/
 ├── samples.jsonl        # 黄金决策轨迹(人工审核通过)
 └── sessions/<run_id>.jsonl  # 每次评测的完整轨迹
@@ -139,7 +153,7 @@ data/replay/
 
 ### A5. 统一 eval registry:内部/外部/benchmark 数据集一个入口
 
-```
+```python
 src/evals/registry.py
 DATASETS = {
   "golden":      {"loader": csv,   "task": "route/tool/clarify/refuse", "cost": "offline"},

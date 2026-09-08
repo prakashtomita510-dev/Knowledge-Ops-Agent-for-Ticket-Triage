@@ -1,3 +1,16 @@
+---
+doc_id: "review-004"
+title: "本地端点工具型评测报告 — knowledge-ops-agent"
+category: "review"
+role: "[Delta]"
+status: "published"
+date: "2026-08-13"
+author: "maxdamema"
+tags: ["benchmark", "local-endpoint", "tool-calling", "evaluation"]
+related:
+  - "02-review/external-benchmark-total-report-2026-08-13.md"
+---
+
 # 本地端点工具型评测报告 — knowledge-ops-agent
 
 > **日期**：2026-08-13

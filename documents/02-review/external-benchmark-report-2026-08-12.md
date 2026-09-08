@@ -1,3 +1,17 @@
+---
+doc_id: "review-002"
+title: "外部数据集评测报告 — knowledge-ops-agent"
+category: "review"
+role: "[Delta]"
+status: "published"
+date: "2026-08-12"
+author: "maxdamema"
+tags: ["benchmark", "injection", "jailbreak", "oos", "safety"]
+related:
+  - "02-review/external-benchmark-total-report-2026-08-13.md"
+  - "02-review/enterprise-gap-analysis-2026-08-12.md"
+---
+
 # 外部数据集评测报告 — knowledge-ops-agent
 
 > **日期**：2026-08-12

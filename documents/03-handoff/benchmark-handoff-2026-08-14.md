@@ -1,3 +1,17 @@
+---
+doc_id: "report-001"
+title: "企业工单全量测评 — 项目状态交接文档"
+category: "report"
+role: "[Delta]"
+status: "published"
+date: "2026-08-14"
+author: "maxdamema"
+tags: ["handoff", "benchmark", "tobi", "itsm", "ticket-bench", "cloud"]
+related:
+  - "02-review/ticket-benchmark-cloud-run-guide-2026-08-13.md"
+  - "01-planning/ROADMAP-2026-09-08.md"
+---
+
 # 企业工单全量测评 — 项目状态交接文档
 
 > 最后更新：2026-08-14 17:25 (CST)
@@ -89,7 +103,7 @@ tail -f /tmp/bench_monitor.log
 
 ### 架构
 
-```
+```text
 src/evals/ticket_bench/
 ├── bench_config.py     # 统一配置：数据集/任务/指标/基线（唯一数据源）
 ├── bench_core.py       # 数据加载、baseline 测量、single_call（含重试）

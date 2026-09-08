@@ -1,3 +1,17 @@
+---
+doc_id: "review-001"
+title: "企业应用就绪度差距分析 — knowledge-ops-agent"
+category: "review"
+role: "[Delta]"
+status: "published"
+date: "2026-08-12"
+author: "maxdamema"
+tags: ["gap-analysis", "enterprise", "readiness", "security", "ci-cd"]
+related:
+  - "02-review/external-benchmark-report-2026-08-12.md"
+  - "01-planning/ROADMAP-2026-09-08.md"
+---
+
 # 企业应用就绪度差距分析 — knowledge-ops-agent
 
 > **日期**：2026-08-12
