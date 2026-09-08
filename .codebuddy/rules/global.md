@@ -1,11 +1,11 @@
 ---
-description: 全项目通用约束，语言/框架无关，始终生效
-globs: "**/*.py"
+description: 全项目通用约束，语言/框架无关，始终生效（含 Markdown 文档治理）
+globs: "**/*.{py,md}"
 alwaysApply: true
 ---
 # 全局规则
 
-> 本规则适用于所有 `**/*.py` 文件。
+> 本规则适用于所有 `**/*.py` 与 `**/*.md` 文件。
 > 生效模式：始终生效
 
 ---
@@ -37,3 +37,11 @@ alwaysApply: true
 - 分层调用：utils → tools → agents → app，禁止反向依赖（agents 不得 import evals）
 - 新功能先写清楚输入/输出 schema（pydantic 模型），再实现逻辑
 - 行为可解释：路由/拒答/澄清的规则尽量集中在可测试的纯函数中
+
+## 文档治理（`documents/**/*.md`）
+
+- **frontmatter 必填**：`doc_id` / `title` / `category` / `role` / `status` / `date` / `author`。why：Agent 解析入口，决定文档处理策略；when：新建 `documents/` 下任何 md；when_remove：永不。
+- **角色三态**：`[State]` 可改（架构/手册）/`[Delta]` 完成后只读（计划/审查/报告/交接）/`[Cold]` 参考。why：防止结论型报告被改写导致证据丢失；when：新建文档时按目录映射；when_remove：永不。
+- **索引注册**：新建文档必须同步注册到 `documents/README.md`，否则视为幽灵文档。why：可检索性是冷层文档的唯一价值；when：新建/归档文档时；when_remove：索引自动化后。
+- **链接与排版**：内部链接一律相对路径（CLI 命令示例中的绝对路径豁免）；代码块必须标语言（ASCII 图用 `text`）；单文件 >500 行须拆分。why：防死链、防裸块、防巨型文件；when：编辑文档时；when_remove：永不。
+- **完整规范**：见 `doc-governance` Skill → `references/documentation-governance.md`。

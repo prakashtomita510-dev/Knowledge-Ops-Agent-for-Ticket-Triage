@@ -62,7 +62,7 @@ knowledge-ops-agent/
 │   ├── tickets.json           # 工单数据（TKT-1001 ~ 1007+）
 │   ├── eval_set.csv           # 离线评估集
 │   ├── index/                 # FAISS 索引产物（kb_index.faiss + kb_metadata.json）
-│   └── eval_results/          # 评估输出（.gitignore 排除）
+│   └── eval_results/          # 评测结果与 per-sample checkpoint（可信源数据，入库；仅 backup_*/ 忽略）
 ├── src/
 │   ├── agents/                # main_agent（决策 owner）+ retrieval_agent（证据层）+ guardrails
 │   ├── evals/                 # run_evals / metrics / error_analysis
@@ -104,7 +104,7 @@ knowledge-ops-agent/
 | 2 | `main_agent` 是唯一顶层决策 owner；不得让 retrieval_agent 拥有路由/决策权 | 保持单决策者架构，避免漂移为多 agent 混战 | 修改 agents 架构时 | 架构决策 D004 变更时 |
 | 3 | 不改动 `data/kb_docs/`、`data/tickets.json` 的原始语义（仅可追加） | 数据是评估与 demo 的锚点 | 需要修改样例数据时 | 数据源切换为真实后端时 |
 | 4 | 不引入非 OpenAI 兼容调用方式（保持 `OpenAIChatCompletionsModel` 通道） | 兼容第三方提供商（MiniMax 等） | 修改 LLM 接入时 | 决策 D003 变更时 |
-| 5 | `data/eval_results/` 产物不入库 | 评估输出是临时产物 | 提交代码时 | 永不（gitignore 已固化） |
+| 5 | `data/eval_results/` 的可信源数据（benchmark 结果、per-sample checkpoint）**必须入库**；仅 `backup_*/` 与临时转储忽略 | 评测结果需可复现、可审计（见 commit 1842eb3 决策） | 提交评测数据时 | 数据源改为运行时生成时 |
 | 6 | 不输出 `<think>` / 推理过程 / Markdown 标题到最终回答 | 违反 MAIN_AGENT_INSTRUCTIONS 第 15 条 | 修改 agent 输出时 | 决策变更时 |
 | 7 | 修改 `requirements.txt` 前先确认：是否真的需要新依赖（当前 7 个依赖已覆盖全部功能） | 保持依赖最小化 | 添加依赖时 | 功能确实需要时 |
 

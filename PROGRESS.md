@@ -1,7 +1,9 @@
 # PROGRESS — 项目当前进度
 
-> 最后更新：2026-08-17
+> 最后更新：2026-09-08
 > **上班必读**：本文件 + DECISIONS.md
+> **长期计划**：`documents/01-planning/ROADMAP-2026-09-08.md`（H0-H4）
+> **执行手册**：`documents/01-planning/EXECUTION-HANDBOOK.md`（干活前必读）
 
 ## 活跃任务看板（WIP 显式登记）
 
@@ -13,7 +15,9 @@
 | 2 | 决策回放语料库（replay_store + replay_runner + golden promote） | 已完成 | ✅ 已提交（c4fda41） | golden 66 条真实轨迹,CI 已加 replay 检查 | 无 |
 | 3 | 澄清决策权移交 LLM（措辞启发式→advisory hints,零事实确定性澄清） | 已完成 | ✅ 已提交（2432a7e） | offline eval 66/66 全指标 100% | 无 |
 | 4 | 历史任务（本地评测/企业就绪度/harness 等,见下） | 已完成 | ✅ 已提交 | - | 无 |
-| 5 | 备用 LLM 端点配置（sub2api.test.tmeoa.com：LLM_ALT_* 五变量 + config.py 读取函数 + 9 条测试） | 已完成 | 🟡 已验证待提交 | 本轮收尾 commit（.env 不入库） | 无 |
+| 5 | 备用 LLM 端点配置（sub2api.test.tmeoa.com：LLM_ALT_* 五变量 + config.py 读取函数 + 9 条测试） | 已完成 | ✅ 已提交（c5607ba / e1ac2d7 / 745629b） | - | 无 |
+| 6 | 长期路线图与执行手册（H0-H4 分阶段计划 + 可执行 SOP） | H0 筹备 | 🟢 已验证待提交 | 收尾 commit 后启动 H0-T01 | 无 |
+| 7 | H0-T01 产物治理（7 项未跟踪产物按 `1842eb3` 约定入库） | H0 | 🟢 已验证待提交 | 本轮收尾 commit | 无 |
 
 ## 当前验证状态
 
@@ -35,8 +39,12 @@
 | 改动 | 状态 | 计划 commit | 关联任务 |
 |------|:--:|------|------|
 | 阶段 1+2 重构（金字塔 + replay + clarify 移交） | ✅ 已提交（c4fda41 / 313e541 / 2432a7e） | 已完成 | 1-3 |
-| PROGRESS / DECISIONS 文档同步 | 🟡 已验证待提交 | 本轮收尾 commit | - |
-| 备用 LLM 端点配置（.env / .env.example / config.py / README×2 / tests/test_config.py） | 🟡 已验证待提交（.env 不入库） | 本轮收尾 commit | 5 |
+| 备用 LLM 端点配置（.env / .env.example / config.py / README×2 / tests/test_config.py） | ✅ 已提交（c5607ba 等） | 已完成 | 5 |
+| 工单基准结果与 checkpoint 版本化 | ✅ 已提交（1842eb3） | 已完成 | - |
+| 长期路线图 `documents/01-planning/ROADMAP-2026-09-08.md` | 🟢 已验证待提交 | 本轮收尾 commit | 6 |
+| 执行手册 `documents/01-planning/EXECUTION-HANDBOOK.md` | 🟢 已验证待提交 | 本轮收尾 commit | 6 |
+| PROGRESS.md 同步（看板 + 未提交清单） | 🟢 已验证待提交 | 本轮收尾 commit | 6 |
+| 数据产物：`data/eval_results/` 6 项 + `data/experience/`（按 `1842eb3` 约定入库，仅 `backup_*/` 忽略） | 🟢 已验证待提交 | 本轮收尾 commit | 7 |
 
 ## 整体进度
 
@@ -58,6 +66,7 @@
 
 | 日期 | 做了什么（一行） | 验证 | 下一步 | 日志 |
 |------|---------|:--:|------|
+| 2026-09-08 | 全项目梳理 → 产出长期路线图（现状数据/根因分析/目标架构/H0-H4 任务板/验收门/风险表）+ 执行手册（上班-执行-门禁-下班 SOP + 陷阱 + 故障诊断）；核实发现 `src.cli` 已缺失（12 项验收退化为人工）并登记为 H3-T02 范围 | 文档引用路径与命令已逐条核实；发现并修正手册中 `src.cli acceptance` 无效命令 | 启动 H0（基线固化，先做 H0-T01 产物治理） | 本会话 |
 | 2026-08-17 | 新增备用 LLM 端点配置：.env 加 LLM_ALT_*（sub2api.test.tmeoa.com + key + flash/pro 两模型），config.py 加 get_alt_openai_settings/get_alt_pro_model_id + 环境变量名常量，README×2 同步，新增 tests/test_config.py | pytest 213 passed / 备用端点 curl 验证通过（/v1/models 2 模型 + 对话 OK） | 本轮收尾 commit | 本会话 |
 | 2026-08-13 | 本地端点工具型评测：反代支持 tools 后跑 regression 11 条 + offline 66 条，报告落盘 documents/02-review/local-endpoint-tool-eval-report-2026-08-13.md | regression 11/11（100%）、offline route 97.0%/grounding 100%/refusal 98.5% | E009/E021/E049 三点可选优化 | `.codebuddy/memory/2026-08-13.md` |
 | 2026-08-12 | 外部数据集评测闭环：下载 deepset/prompt-injections + clinc_oos → 评测脚本 → 初测（注入拒答 80%、幻觉敞口 96.7%）→ P1 加固（fallback clarify + 多语种注入正则）→ 复测（注入拒答 100%、幻觉风险 0、规则层拦截 3.7x） | pytest 171 passed / 评测全指标改善 | P2 建议可选；Docker/K8s 部署验证 | `.codebuddy/memory/2026-08-12.md` |
